@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FIFA Match Predictor</title>
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+
+            <h1>⚽ FIFA Match Predictor</h1>
+
+            <p>
+                Predict football match outcomes using
+                <strong>Random Forest</strong>
+                and
+                <strong>XGBoost</strong>
+            </p>
+
+        </header>
+
+
+        <!-- ============================ -->
+        <!-- Team Selection -->
+        <!-- ============================ -->
+
+        <div class="prediction-box">
+
+            <div class="team-input">
+
+                <label>Home Team</label>
+
+                <select id="homeTeam">
+
+                    <option value="">Select Home Team</option>
+
+                    {% for team in teams %}
+                    <option value="{{ team }}">{{ team }}</option>
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <div class="team-input">
+
+                <label>Away Team</label>
+
+                <select id="awayTeam">
+
+                    <option value="">Select Away Team</option>
+
+                    {% for team in teams %}
+                    <option value="{{ team }}">{{ team }}</option>
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <button id="predictBtn">
+
+                Predict Match
+
+            </button>
+
+        </div>
+
+
+        <!-- ============================ -->
+        <!-- Loading -->
+        <!-- ============================ -->
+
+        <div id="loading" class="loading">
+
+            Predicting...
+
+        </div>
+
+
+
+        <!-- ============================ -->
+        <!-- Random Forest -->
+        <!-- ============================ -->
+
+        <div id="rfCard" class="card hidden">
+
+            <h2>
+
+                🌳 Random Forest
+
+            </h2>
+
+            <h3 id="rfPrediction">
+
+                Prediction
+
+            </h3>
+
+            <div class="barBox">
+
+                <span>Home Win</span>
+
+                <div class="progress">
+
+                    <div id="rfHomeBar"
+                        class="fill"></div>
+
+                </div>
+
+                <span id="rfHomeText">0%</span>
+
+            </div>
+
+
+            <div class="barBox">
+
+                <span>Draw</span>
+
+                <div class="progress">
+
+                    <div id="rfDrawBar"
+                        class="fill draw"></div>
+
+                </div>
+
+                <span id="rfDrawText">0%</span>
+
+            </div>
+
+
+            <div class="barBox">
+
+                <span>Away Win</span>
+
+                <div class="progress">
+
+                    <div id="rfAwayBar"
+                        class="fill away"></div>
+
+                </div>
+
+                <span id="rfAwayText">0%</span>
+
+            </div>
+
+
+            <div class="confidence">
+
+                Confidence :
+
+                <span id="rfConfidence"></span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ============================ -->
+        <!-- XGBoost -->
+        <!-- ============================ -->
+
+        <div id="xgbCard" class="card hidden">
+
+            <h2>
+
+                🚀 XGBoost
+
+            </h2>
+
+            <h3 id="xgbPrediction">
+
+                Prediction
+
+            </h3>
+
+            <div class="barBox">
+
+                <span>Home Win</span>
+
+                <div class="progress">
+
+                    <div id="xgbHomeBar"
+                        class="fill"></div>
+
+                </div>
+
+                <span id="xgbHomeText">0%</span>
+
+            </div>
+
+
+            <div class="barBox">
+
+                <span>Draw</span>
+
+                <div class="progress">
+
+                    <div id="xgbDrawBar"
+                        class="fill draw"></div>
+
+                </div>
+
+                <span id="xgbDrawText">0%</span>
+
+            </div>
+
+
+            <div class="barBox">
+
+                <span>Away Win</span>
+
+                <div class="progress">
+
+                    <div id="xgbAwayBar"
+                        class="fill away"></div>
+
+                </div>
+
+                <span id="xgbAwayText">0%</span>
+
+            </div>
+
+
+            <div class="confidence">
+
+                Confidence :
+
+                <span id="xgbConfidence"></span>
+
+            </div>
+
+        </div>
+
+
+        <!-- ============================ -->
+        <!-- Error -->
+        <!-- ============================ -->
+
+        <div id="message">
+
+        </div>
+
+
+    </div>
+
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    
+</body>
+
+</html>
